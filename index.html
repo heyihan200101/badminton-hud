@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- The page may only talk to its own server. MediaPipe would send usage statistics to Google otherwise. -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Badminton HUD Editor</title>

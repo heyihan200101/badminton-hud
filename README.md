@@ -9,7 +9,7 @@ npm run build      # static site in dist/
 ```
 
 The person-detector models live in `public/models/` (EfficientDet Lite0/Lite2 from MediaPipe). MediaPipe's WASM runtime is copied from
-`node_modules` into `public/mediapipe-wasm/` by a small Vite plugin, so nothing is loaded from a CDN.
+`node_modules` into `public/mediapipe-wasm/` by a small Vite plugin, so nothing is loaded from a CDN. The page may only talk to its own server (`connect-src` in `index.html`), which also stops the usage statistics that MediaPipe would send to Google.
 
 ## Workflow
 

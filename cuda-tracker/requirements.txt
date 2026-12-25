@@ -1,0 +1,4 @@
+# NVIDIA GPU (CUDA 13 + cuDNN 9 come as pip packages; only an up-to-date NVIDIA driver is needed)
+onnxruntime-gpu[cuda,cudnn]>=1.21
+opencv-python>=4.8
+numpy>=1.24

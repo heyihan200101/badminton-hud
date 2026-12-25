@@ -69,6 +69,7 @@ if (-not $X64) {
     Copy-Item "$parts\qnn\onnxruntime_qnn\$f" "$app\runtime\"
   }
   Copy-Item "$parts\qnn\onnxruntime_qnn\LICENSE" "$app\licenses\onnxruntime-qnn.txt"
+  Copy-Item "$parts\qnn\onnxruntime_qnn\ThirdPartyNotices.txt" "$app\licenses\onnxruntime-qnn-third-party.txt"
   Copy-Item "$parts\qnn\onnxruntime_qnn\Qualcomm_LICENSE.pdf" "$app\licenses\"
   Copy-Item "$here\check-npu.bat" "$app\"
 }
@@ -76,7 +77,10 @@ if (-not $X64) {
 Copy-Item "$parts\ort\onnxruntime\LICENSE" "$app\licenses\onnxruntime.txt"
 Copy-Item "$parts\ort\onnxruntime\ThirdPartyNotices.txt" "$app\licenses\onnxruntime-third-party.txt"
 Copy-Item "$wv\LICENSE.txt" "$app\licenses\webview2.txt"
-Copy-Item "$app\app\models\tracknet-LICENSE.txt" "$app\licenses\tracknet.txt"
+Copy-Item "$wv\NOTICE.txt" "$app\licenses\webview2-third-party.txt"
+foreach ($m in "tracknet", "yolox") { Copy-Item "$app\app\models\$m-LICENSE.txt" "$app\licenses\$m.txt" }
+Get-Content "$repo\node_modules\@mediapipe\tasks-vision\LICENSE", "$repo\node_modules\@mediapipe\tasks-vision\NOTICE" -Encoding UTF8 | Set-Content "$app\licenses\mediapipe.txt" -Encoding UTF8
+Copy-Item "$repo\node_modules\react\LICENSE" "$app\licenses\react.txt"
 $readme = if ($X64) { "readme-x64.txt" } else { "readme.txt" }
 Copy-Item "$here\$readme" (Join-Path $app ([string][char]0x4F7F + [char]0x7528 + [char]0x8BF4 + [char]0x660E + ".txt"))
 
